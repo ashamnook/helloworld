@@ -3,29 +3,253 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hello, World!</title>
+  <title>Hello, World! · Moo's Hackday</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; }
     body {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(135deg, #1e3a8a, #7c3aed);
       color: #fff;
-      text-align: center;
+      background: #1b2430;
+      overflow: hidden;
+    }
+
+    /* ---------- Door slideshow background ---------- */
+    .doors { position: fixed; inset: 0; z-index: 0; }
+    .scene {
+      position: absolute; inset: 0;
+      opacity: 0;
+      animation: cut 15s infinite;
+    }
+    .scene svg {
+      width: 100%; height: 100%; display: block;
+      animation: drift 15s infinite ease-in-out;
+    }
+    /* 6 scenes x 2.5s = 15s loop; quick 0.4s crossfade "cuts" */
+    @keyframes cut {
+      0%     { opacity: 0; }
+      2.7%   { opacity: 1; }
+      16.7%  { opacity: 1; }
+      19.4%  { opacity: 0; }
+      100%   { opacity: 0; }
+    }
+    @keyframes drift {
+      0%    { transform: scale(1.0); }
+      19.4% { transform: scale(1.08); }
+      100%  { transform: scale(1.08); }
+    }
+    .scene:nth-child(1), .scene:nth-child(1) svg { animation-delay: 0s; }
+    .scene:nth-child(2), .scene:nth-child(2) svg { animation-delay: 2.5s; }
+    .scene:nth-child(3), .scene:nth-child(3) svg { animation-delay: 5s; }
+    .scene:nth-child(4), .scene:nth-child(4) svg { animation-delay: 7.5s; }
+    .scene:nth-child(5), .scene:nth-child(5) svg { animation-delay: 10s; }
+    .scene:nth-child(6), .scene:nth-child(6) svg { animation-delay: 12.5s; }
+
+    .place {
+      position: absolute; left: 1.5rem; bottom: 1.25rem;
+      font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase;
+      opacity: 0.85; text-shadow: 0 1px 6px rgba(0,0,0,.6);
+    }
+
+    /* soft vignette keeps it calm and the text readable */
+    .doors::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse at center, rgba(10,15,25,.15) 0%, rgba(10,15,25,.55) 100%);
+    }
+
+    /* ---------- Foreground content ---------- */
+    main {
+      position: relative; z-index: 1;
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 1.5rem;
+    }
+    .card {
+      padding: 2.25rem 2.75rem;
+      border-radius: 22px;
+      background: rgba(20, 28, 40, 0.42);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.18);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
     }
     h1 { font-size: clamp(2.5rem, 8vw, 5rem); letter-spacing: -0.02em; }
     p { margin-top: 1rem; font-size: 1.2rem; opacity: 0.85; }
     .welcome { font-size: 1.6rem; font-weight: 600; opacity: 1; }
+
+    /* If the visitor prefers less motion, show one still door */
+    @media (prefers-reduced-motion: reduce) {
+      .scene, .scene svg { animation: none; }
+      .scene:nth-child(1) { opacity: 1; }
+    }
   </style>
 </head>
 <body>
+  <div class="doors" aria-hidden="true">
+
+    <!-- 1. Chefchaouen, Morocco: blue walls, arched studded door -->
+    <div class="scene">
+      <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+        <rect width="1600" height="1000" fill="#5b8fd1"/>
+        <rect y="860" width="1600" height="140" fill="#4677b8"/>
+        <path d="M600 860 V420 A200 200 0 0 1 1000 420 V860 Z" fill="#7aa8e0"/>
+        <path d="M640 860 V430 A160 160 0 0 1 960 430 V860 Z" fill="#1f4f9a"/>
+        <line x1="800" y1="300" x2="800" y2="860" stroke="#173d78" stroke-width="6"/>
+        <g fill="#c9d8ef">
+          <circle cx="700" cy="520" r="7"/><circle cx="900" cy="520" r="7"/>
+          <circle cx="700" cy="620" r="7"/><circle cx="900" cy="620" r="7"/>
+          <circle cx="700" cy="720" r="7"/><circle cx="900" cy="720" r="7"/>
+          <circle cx="760" cy="580" r="5"/><circle cx="840" cy="580" r="5"/>
+          <circle cx="760" cy="680" r="5"/><circle cx="840" cy="680" r="5"/>
+        </g>
+        <rect x="430" y="760" width="90" height="100" rx="10" fill="#c4683c"/>
+        <circle cx="475" cy="730" r="55" fill="#4e8a4a"/>
+        <rect x="1080" y="780" width="80" height="80" rx="10" fill="#d17a48"/>
+        <circle cx="1120" cy="750" r="45" fill="#5a9a52"/>
+      </svg>
+      <span class="place">Chefchaouen · Morocco</span>
+    </div>
+
+    <!-- 2. Dublin, Ireland: Georgian red door with fanlight -->
+    <div class="scene">
+      <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <pattern id="brick" width="80" height="40" patternUnits="userSpaceOnUse">
+            <rect width="80" height="40" fill="#8e4b3b"/>
+            <path d="M0 40 H80 M0 20 H80 M40 0 V20 M0 20 V40 M80 20 V40" stroke="#6f3a2e" stroke-width="3"/>
+          </pattern>
+        </defs>
+        <rect width="1600" height="1000" fill="url(#brick)"/>
+        <rect y="880" width="1600" height="120" fill="#6d6a66"/>
+        <rect x="560" y="360" width="480" height="520" fill="#efe9dc"/>
+        <rect x="590" y="400" width="40" height="480" fill="#fbf8f1"/>
+        <rect x="970" y="400" width="40" height="480" fill="#fbf8f1"/>
+        <path d="M650 520 A150 150 0 0 1 950 520 Z" fill="#f4d88a"/>
+        <g stroke="#efe9dc" stroke-width="6">
+          <line x1="800" y1="520" x2="800" y2="370"/>
+          <line x1="800" y1="520" x2="690" y2="420"/>
+          <line x1="800" y1="520" x2="910" y2="420"/>
+        </g>
+        <rect x="650" y="525" width="300" height="355" fill="#b8262d"/>
+        <g fill="none" stroke="#8f1c22" stroke-width="5">
+          <rect x="675" y="550" width="110" height="140"/><rect x="815" y="550" width="110" height="140"/>
+          <rect x="675" y="715" width="110" height="140"/><rect x="815" y="715" width="110" height="140"/>
+        </g>
+        <circle cx="800" cy="640" r="14" fill="#d9b54a"/>
+      </svg>
+      <span class="place">Dublin · Ireland</span>
+    </div>
+
+    <!-- 3. Kyoto, Japan: wooden shoji sliding door -->
+    <div class="scene">
+      <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+        <rect width="1600" height="1000" fill="#5c4632"/>
+        <g stroke="#4c3928" stroke-width="4">
+          <line x1="0" y1="200" x2="1600" y2="200"/><line x1="0" y1="420" x2="1600" y2="420"/>
+          <line x1="0" y1="640" x2="1600" y2="640"/>
+        </g>
+        <rect y="880" width="1600" height="120" fill="#8b8f6a"/>
+        <rect x="520" y="260" width="560" height="620" fill="#3d2c1e"/>
+        <rect x="540" y="280" width="255" height="600" fill="#f3ecd9"/>
+        <rect x="805" y="280" width="255" height="600" fill="#ece3cc"/>
+        <g stroke="#3d2c1e" stroke-width="7">
+          <line x1="625" y1="280" x2="625" y2="880"/><line x1="710" y1="280" x2="710" y2="880"/>
+          <line x1="890" y1="280" x2="890" y2="880"/><line x1="975" y1="280" x2="975" y2="880"/>
+          <line x1="540" y1="400" x2="1060" y2="400"/><line x1="540" y1="520" x2="1060" y2="520"/>
+          <line x1="540" y1="640" x2="1060" y2="640"/><line x1="540" y1="760" x2="1060" y2="760"/>
+          <line x1="800" y1="280" x2="800" y2="880" stroke-width="12"/>
+        </g>
+        <rect x="470" y="230" width="660" height="40" fill="#2e2117"/>
+        <circle cx="1250" cy="380" r="55" fill="#c8402f"/>
+        <rect x="1245" y="300" width="10" height="30" fill="#2e2117"/>
+      </svg>
+      <span class="place">Kyoto · Japan</span>
+    </div>
+
+    <!-- 4. Santorini, Greece: whitewash and blue door -->
+    <div class="scene">
+      <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+        <rect width="1600" height="1000" fill="#9fd0ef"/>
+        <path d="M0 260 H1600 V1000 H0 Z" fill="#f7f5f0"/>
+        <path d="M1150 260 A140 140 0 0 1 1430 260 Z" fill="#2f6fc0"/>
+        <rect x="1280" y="80" width="20" height="60" fill="#f7f5f0"/>
+        <rect x="1265" y="95" width="50" height="14" fill="#f7f5f0"/>
+        <rect y="880" width="1600" height="120" fill="#e5e1d8"/>
+        <path d="M640 880 V470 A160 160 0 0 1 960 470 V880 Z" fill="#2a63b3"/>
+        <g stroke="#1f4f92" stroke-width="5">
+          <line x1="700" y1="420" x2="700" y2="880"/><line x1="760" y1="350" x2="760" y2="880"/>
+          <line x1="840" y1="350" x2="840" y2="880"/><line x1="900" y1="420" x2="900" y2="880"/>
+        </g>
+        <circle cx="925" cy="680" r="10" fill="#e8e2d0"/>
+        <g fill="#d6338a">
+          <circle cx="560" cy="330" r="40"/><circle cx="610" cy="300" r="34"/><circle cx="520" cy="380" r="30"/>
+          <circle cx="600" cy="370" r="28"/><circle cx="480" cy="320" r="26"/><circle cx="540" cy="450" r="22"/>
+        </g>
+        <g fill="#5c9a4a"><circle cx="575" cy="345" r="10"/><circle cx="500" cy="360" r="9"/></g>
+      </svg>
+      <span class="place">Santorini · Greece</span>
+    </div>
+
+    <!-- 5. Jaipur, India: pink sandstone, scalloped arch, brass door -->
+    <div class="scene">
+      <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+        <rect width="1600" height="1000" fill="#e3937b"/>
+        <rect y="880" width="1600" height="120" fill="#c97a63"/>
+        <rect x="520" y="230" width="560" height="650" fill="#f0b29a"/>
+        <path d="M600 880 V470 Q600 380 650 360 Q680 300 740 300 Q770 250 800 245 Q830 250 860 300 Q920 300 950 360 Q1000 380 1000 470 V880 Z" fill="#f7d3c2"/>
+        <path d="M640 880 V480 Q640 410 690 395 Q720 340 800 300 Q880 340 910 395 Q960 410 960 480 V880 Z" fill="#b7862f"/>
+        <line x1="800" y1="300" x2="800" y2="880" stroke="#8c6420" stroke-width="6"/>
+        <g fill="none" stroke="#e6c15c" stroke-width="5">
+          <circle cx="720" cy="600" r="45"/><circle cx="880" cy="600" r="45"/>
+          <circle cx="720" cy="760" r="45"/><circle cx="880" cy="760" r="45"/>
+          <circle cx="720" cy="600" r="18"/><circle cx="880" cy="600" r="18"/>
+          <circle cx="720" cy="760" r="18"/><circle cx="880" cy="760" r="18"/>
+        </g>
+        <g fill="#fbe6d8">
+          <circle cx="560" cy="280" r="14"/><circle cx="1040" cy="280" r="14"/>
+          <circle cx="560" cy="330" r="10"/><circle cx="1040" cy="330" r="10"/>
+        </g>
+      </svg>
+      <span class="place">Jaipur · India</span>
+    </div>
+
+    <!-- 6. Amsterdam, Netherlands: canal-house green door -->
+    <div class="scene">
+      <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <pattern id="brick2" width="60" height="30" patternUnits="userSpaceOnUse">
+            <rect width="60" height="30" fill="#4a3a35"/>
+            <path d="M0 30 H60 M0 15 H60 M30 0 V15 M0 15 V30 M60 15 V30" stroke="#3a2d29" stroke-width="2"/>
+          </pattern>
+        </defs>
+        <rect width="1600" height="1000" fill="url(#brick2)"/>
+        <rect y="880" width="1600" height="120" fill="#7b7f84"/>
+        <rect x="610" y="290" width="380" height="590" fill="#f2efe8"/>
+        <rect x="650" y="330" width="300" height="110" fill="#22313c"/>
+        <g stroke="#f2efe8" stroke-width="6">
+          <line x1="750" y1="330" x2="750" y2="440"/><line x1="850" y1="330" x2="850" y2="440"/>
+        </g>
+        <rect x="650" y="455" width="300" height="425" fill="#1f4d3a"/>
+        <g fill="none" stroke="#163a2b" stroke-width="5">
+          <rect x="680" y="485" width="240" height="150"/><rect x="680" y="660" width="240" height="190"/>
+        </g>
+        <circle cx="800" cy="560" r="16" fill="#d4b14d"/>
+        <rect x="610" y="870" width="380" height="20" fill="#9a9ea3"/>
+        <rect x="1180" y="420" width="70" height="460" fill="#2a2a2a"/>
+        <rect x="1150" y="400" width="130" height="30" rx="8" fill="#2a2a2a"/>
+        <circle cx="1215" cy="420" r="0" fill="none"/>
+      </svg>
+      <span class="place">Amsterdam · Netherlands</span>
+    </div>
+
+  </div>
+
   <main>
-    <h1>Hello, World! 👋</h1>
-    <p class="welcome">Welcome to Moo's Hackday page</p>
-    <p>My first website, live on GitHub Pages.</p>
+    <div class="card">
+      <h1>Hello, World! 👋</h1>
+      <p class="welcome">Welcome to Moo's Hackday page</p>
+      <p>My first website, live on GitHub Pages.</p>
+    </div>
   </main>
 </body>
 </html>
